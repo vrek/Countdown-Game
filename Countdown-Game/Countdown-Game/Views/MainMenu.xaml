@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+ x:Class="Countdown_Game.Views.MainMenu"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+ <StackPanel Padding="20" HorizontalAlignment="Center">
+ <!-- Title -->
+ <TextBlock Text="Countdown Game"
+ FontSize="48"
+ FontWeight="Bold"
+ HorizontalAlignment="Center"
+ Margin="0,0,0,20"/>
+
+ <!-- Button Grid -->
+ <Grid>
+ <!-- Define 4 columns -->
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*" />
+ <ColumnDefinition Width="*" />
+ <ColumnDefinition Width="*" />
+ <ColumnDefinition Width="*" />
+ </Grid.ColumnDefinitions>
+
+ <!-- Define 2 rows -->
+ <Grid.RowDefinitions>
+ <RowDefinition Height="Auto" />
+ <RowDefinition Height="Auto" />
+ </Grid.RowDefinitions>
+
+ <!-- Column 0: Full Play Game spans both rows -->
+ <Button Grid.Row="0" Grid.Column="0"
+ Grid.RowSpan="2"
+ Content="Full Play Game"
+ Margin="5"/>
+
+ <!-- Column 1 -->
+ <Button Grid.Row="0" Grid.Column="1"
+ Content="Play Letters Round"
+ Margin="5"
+ Click="PlayLetters_Click"
+ AutomationProperties.AutomationId="PlayLettersRound"/>
+ 
+ <Button Grid.Row="1" Grid.Column="1"
+ Content="Solve Letters Round"
+ Margin="5"/>
+
+ <!-- Column 2 -->
+ <Button Grid.Row="0" Grid.Column="2"
+ Content="Play Numbers Round"
+ Margin="5"/>
+ 
+ <Button Grid.Row="1" Grid.Column="2"
+ Content="Solve Numbers Round"
+ Margin="5"/>
+
+ <!-- Column 3: Quit spans both rows -->
+ <Button Grid.Row="0" Grid.Column="3"
+ Grid.RowSpan="2"
+ Content="Quit"
+ Margin="5"
+ Background="Red"
+ Foreground="White"
+ Click="QuitButton_Click"
+ AutomationProperties.AutomationId="QuitButton"/>
+ </Grid>
+ </StackPanel>
+</Page>
+

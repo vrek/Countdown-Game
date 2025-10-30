@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Countdown_Game.Views.LetterSelectionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style x:Key="GrayedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{ThemeResource ButtonBackground}" />
+            <Setter Property="Foreground" Value="{ThemeResource ButtonForeground}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource ButtonBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="MinWidth" Value="100" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+    </Page.Resources>
+    
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="Select Letters" FontSize="24" Margin="0,0,0,20"/>
+        <ItemsControl ItemsSource="{Binding SelectedLetters}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" FontSize="20" Margin="5"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+            <Button Content="Vowel"
+                Command="{Binding PickVowelCommand}"
+                IsEnabled="{Binding CanPickVowel}"
+                Style="{StaticResource GrayedButtonStyle}"
+                Margin="10"/>
+
+            <Button Content="Consonant"
+                Command="{Binding PickConsonantCommand}"
+                IsEnabled="{Binding CanPickConsonant}"
+                Style="{StaticResource GrayedButtonStyle}"
+                Margin="10"/>
+        </StackPanel>
+    </StackPanel>
+    
+</Page>
+

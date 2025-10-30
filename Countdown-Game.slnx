@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Countdown-Game-UI-Tests/Countdown-Game-UI-Tests.csproj" Id="58fd00f2-a0b3-408f-9b8d-ab9b0d26f91f" />
+  <Project Path="Countdown-Game-Unit-Tests/Countdown-Game-Unit-Tests.csproj" Id="06551c11-22fd-4a8e-a297-4fe8f206bc35" />
+  <Project Path="Countdown-Game/Countdown-Game (Package)/Countdown-Game (Package).wapproj" Type="c7167f0d-bc9f-4e6e-afe1-012c56b48db5">
+    <Deploy />
+  </Project>
+  <Project Path="Countdown-Game/Countdown-Game/Countdown-Game.csproj">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+</Solution>
